@@ -2,7 +2,7 @@
 **Candidate Name:** Priyanshi Nigam
 **Institution & Roll Identifier:** [Vellore Institute of Technology, Bhopal | 23BAI10908]
 **GitHub Repository Link:** https://github.com/priyanshi-nigam123/yubi-challenge-1
-**Target Commit Hash:** [FINAL 7-40 CHAR SHA]
+**Target Commit Hash:** 5c1ee3db5a5a5bab5d77466d0978a042a73dd907
 
 ## 1. Problem Definition
 Price fixed-rate bonds deterministically and fast from term sheets: day-count fractions, cash-flow schedules, accrued interest, price/yield conversion and risk, at 100k-bond scale. "Price elasticity of demand" is interpreted as (a) price sensitivity to yield (duration, convexity, DV01) and (b) an estimated demand curve that maps a price move to order-book demand.
