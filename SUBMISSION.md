@@ -1,6 +1,6 @@
 # Problem 1 – High-Precision Bond Pricing Engine
 **Candidate Name:** Priyanshi Nigam
-**Institution & Roll Identifier:** [COLLEGE NAME | ROLL NUMBER]
+**Institution & Roll Identifier:** [Vellore Institute of Technology, Bhopal | 23BAI10908]
 **GitHub Repository Link:** https://github.com/priyanshi-nigam123/yubi-challenge-1
 **Target Commit Hash:** [FINAL 7-40 CHAR SHA]
 
