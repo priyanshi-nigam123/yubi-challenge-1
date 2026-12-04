@@ -22,7 +22,8 @@ pip install -r requirements.txt
 make run                       # Linux/macOS
 # Windows PowerShell:  $env:PYTHONPATH="src"; python -m bondengine.run
 ```
-Tests: `make test` (or `python -m pytest`) — 50 tests incl. property-based invariants.
+Price one bond: `python -m bondengine.cli --coupon 5.75 --issue 2007-11-15 --maturity 2017-11-15 --settlement 2008-02-15 --yield 6.5` (set `PYTHONPATH=src`).
+Tests: `make test` (or `python -m pytest`) — 53 tests incl. property-based invariants.
 Stress: `make stress` (2000 random examples per property).
 Outputs: `results/summary.json`, `results/prices.csv`.
 
@@ -38,7 +39,7 @@ data/sample_bonds.csv -> Bond (validated, immutable)
 
 ## Layout
 ```
-src/bondengine/  daycount, termsheet, schedule, pricing, risk, vectorized, curve, demand, synth, run
+src/bondengine/  daycount, termsheet, schedule, pricing, risk, vectorized, curve, demand, synth, run, cli
 tests/           day-count/schedule, pricing & risk invariants (hypothesis), Decimal<->NumPy parity, curve/demand
 data/            sample_bonds.csv (2000 synthetic bonds, deterministic; regenerate: scripts/make_sample_data.py)
 ```
