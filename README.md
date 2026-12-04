@@ -23,7 +23,7 @@ make run                       # Linux/macOS
 # Windows PowerShell:  $env:PYTHONPATH="src"; python -m bondengine.run
 ```
 Price one bond: `python -m bondengine.cli --coupon 5.75 --issue 2007-11-15 --maturity 2017-11-15 --settlement 2008-02-15 --yield 6.5` (set `PYTHONPATH=src`).
-Tests: `make test` (or `python -m pytest`) — 53 tests incl. property-based invariants.
+Tests: `make test` (or `python -m pytest`) — 54 tests incl. property-based invariants.
 Stress: `make stress` (2000 random examples per property).
 Outputs: `results/summary.json`, `results/prices.csv`.
 

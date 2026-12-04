@@ -143,6 +143,8 @@ def solve_ytm(bond: Bond, settlement: date, clean_price, tol: Decimal = Decimal(
         for i in range(1, max_iter + 1):
             p, dp = _dirty_and_slope(bond, n, ctx.w, y)
             err = p - target
+            if err == 0:                      # exact root (e.g. par zero-yield): stop, don't bisect away
+                return YieldResult(y, i)
             if err > 0:
                 lo = y
             else:

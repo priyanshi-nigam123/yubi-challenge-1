@@ -32,7 +32,7 @@ Environment: Windows laptop (12 threads), Docker `python:3.12.10-slim-bookworm`,
 - NumPy reprice of 50,000 bonds: 180 ms best = 277k bonds/s, 48× Decimal p50; one-off prepare 8.6 s.
 - Batch yield solve (50k): 6.7 s, all converged.
 - Parity max relative error 3.1e-14; yield round trip 1.1e-13 (NumPy), 7e-40 (Decimal).
-- 53 tests pass in ~3 s.
+- 54 tests pass in ~3 s.
 Whole one-command run takes ~30 s.
 
 ## 7. Trade-Off Analysis & Scalability Limits
@@ -43,3 +43,4 @@ At 10× (500k bonds): padded cash-flow arrays reach ≈2.9 GB (500k×360×8 B×2
 Tool: Claude (Anthropic) for code generation; all tests were run locally (Windows) and in Docker.
 **Flaw 1 (design):** Claude used a 360/f coupon period for ACT/360 and ACT/365F. Hypothesis stress found a zero-coupon bond a week before maturity where w went negative and price rose with yield. Diagnosis: actual periods (365 days) exceed the nominal 360. Fix: discount fraction uses actual period days, accrual keeps the convention basis, plus a regression test.
 **Flaw 2 (tests):** Claude asserted exact `clean + accrued == dirty`; it failed by one ulp from rounding. Fix: 1e-45 tolerance.
+**Flaw 3 (solver):** Claude's safeguarded Newton returned `err == 0` at an exact root (par zero-coupon, y = 0), fell outside the bracket and bisected away without settling. Stress profile caught it after the default run passed. Fix: return immediately when `err == 0`; regression test added.
